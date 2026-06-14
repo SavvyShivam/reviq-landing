@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RevIQ — Your Smart Motorcycle Companion</title>
+  <meta name="description" content="Track fuel, maintenance, expenses and rides. RevIQ turns your data into a real-time health score for your motorcycle.">
+  <meta property="og:title" content="RevIQ — Your Smart Motorcycle Companion">
+  <meta property="og:description" content="Track fuel, maintenance, expenses and rides. RevIQ turns your data into a real-time health score for your motorcycle.">
+  <meta property="og:image" content="assets/reviq-feature.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RevIQ — Your Smart Motorcycle Companion">
+  <meta name="twitter:description" content="Track fuel, maintenance, expenses and rides. RevIQ turns your data into a real-time health score.">
+  <meta name="twitter:image" content="assets/reviq-feature.png">
+  <link rel="icon" type="image/png" href="assets/reviq-app-icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:         #0A0E1A;
+      --surface:    #111827;
+      --card:       #141B2D;
+      --accent:     #00E5FF;
+      --accent-dim: #0097A7;
+      --neon:       #39FF14;
+      --text:       #EAECF0;
+      --text-sec:   #9CA3AF;
+      --text-muted: #6B7280;
+      --border:     #1F2937;
+      --border-lt:  #374151;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(10, 14, 26, 0.80);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-logo span { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 9px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: .82; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ambient glow blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -160px; left: -80px;
+      width: 640px; height: 640px;
+      background: radial-gradient(circle, rgba(0,229,255,.13) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: 120px;
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(57,255,20,.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,229,255,.10);
+      border: 1px solid rgba(0,229,255,.28);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .3px;
+      margin-bottom: 22px;
+    }
+    .hero-badge::before { content: '●'; font-size: 7px; color: var(--neon); }
+
+    .hero-title {
+      font-size: clamp(36px, 4.8vw, 58px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+      margin-bottom: 22px;
+    }
+    .hero-title .gradient {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-sec);
+      line-height: 1.72;
+      max-width: 460px;
+      margin-bottom: 38px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 0 32px rgba(0,229,255,.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 52px rgba(0,229,255,.45); }
+    .btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .hero-note { font-size: 13px; color: var(--text-muted); }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(0,229,255,.16) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-phone {
+      width: 270px;
+      border-radius: 30px;
+      box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
+      transform: rotate(2.5deg);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 104px 48px;
+      background: var(--surface);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.6px;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-sec);
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      transition: border-color .2s, transform .2s;
+    }
+    .feat-card:hover { border-color: rgba(0,229,255,.32); transform: translateY(-4px); }
+
+    .feat-icon {
+      width: 48px; height: 48px;
+      background: rgba(0,229,255,.10);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .feat-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .feat-desc  { font-size: 14px; color: var(--text-sec); line-height: 1.65; }
+
+    /* ── SCREENSHOTS ── */
+    .shots { padding: 104px 0; overflow: hidden; }
+    .shots .section-head { padding: 0 48px; }
+
+    .shots-strip {
+      display: flex;
+      gap: 20px;
+      padding: 28px 48px 48px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .shots-strip::-webkit-scrollbar { height: 4px; }
+    .shots-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .shot {
+      flex-shrink: 0;
+      width: 220px;
+      border-radius: 24px;
+      scroll-snap-align: start;
+      box-shadow: 0 20px 64px rgba(0,0,0,.52), 0 0 0 1px rgba(255,255,255,.05);
+    }
+
+    /* ── BOTTOM CTA ── */
+    .cta {
+      padding: 104px 48px;
+      text-align: center;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 640px; height: 420px;
+      background: radial-gradient(ellipse, rgba(0,229,255,.08) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -.6px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .cta-sub {
+      font-size: 18px;
+      color: var(--text-sec);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none;
+    }
+    .footer-logo img { width: 24px; height: 24px; border-radius: 6px; }
+    .footer-logo span { font-weight: 700; font-size: 15px; color: var(--text); }
+
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px; color: var(--text-muted);
+      text-decoration: none; transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 840px) {
+      nav { padding: 14px 20px; }
+
+      .hero { padding: 96px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .hero-badge { margin-left: auto; margin-right: auto; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-phone { width: 200px; transform: rotate(0); }
+
+      .features { padding: 64px 20px; }
+      .grid { grid-template-columns: 1fr; }
+
+      .shots .section-head { padding: 0 20px; }
+      .shots-strip { padding: 20px 20px 40px; }
+
+      .cta { padding: 64px 20px; }
+
+      footer { padding: 24px 20px; flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="assets/reviq-app-icon-512.png" alt="RevIQ logo">
+    <span>RevIQ</span>
+  </a>
+  <a class="nav-cta"
+     href="https://play.google.com/store/apps/details?id=com.reviq.app"
+     target="_blank" rel="noopener">
+    Download Free
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Now live on Google Play</div>
+      <h1 class="hero-title">
+        Your Smart<br>
+        <span class="gradient">Motorcycle</span><br>
+        Companion
+      </h1>
+      <p class="hero-sub">
+        Log every fill-up, service, expense, and ride in seconds — then watch
+        RevIQ turn that data into a clear picture of your vehicle's health.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary"
+           href="https://play.google.com/store/apps/details?id=com.reviq.app"
+           target="_blank" rel="noopener">
+          <!-- Google Play icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.18 23.76c.3.17.64.24.99.2L17.67 12 4.17.04a1.5 1.5 0 0 0-.99.2A1.5 1.5 0 0 0 2.5 1.5v21c0 .62.27 1.09.68 1.26zM17.3 11.4l-2.2-2.2 2.2-2.2 2.19 1.19a1.49 1.49 0 0 1 0 2.62L17.3 11.4zm-2.2-2.2L3.18.24 14.77 8.87l.33.33zm0 5.6L3.18 23.76l11.59-8.63-.33.33-.14-.46z"/>
+          </svg>
+          Get it on Google Play
+        </a>
+        <span class="hero-note">Free · Android</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-phone" src="assets/reviq-shot-1.png" alt="RevIQ dashboard screenshot">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-head">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything your ride needs</h2>
+    <p class="section-sub">Six powerful tools in one clean app, built for riders who care about their machine.</p>
+  </div>
+  <div class="grid">
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Real-time Health Score</div>
+      <p class="feat-desc">A single 0–100 score based on maintenance, fuel efficiency, running costs, and usage. Know your bike's condition at a glance.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⛽</div>
+      <div class="feat-title">Fuel & Mileage Tracking</div>
+      <p class="feat-desc">Record every fill-up and watch your real mileage trend over time with clean charts. Supports km/l and mpg.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔧</div>
+      <div class="feat-title">Maintenance Reminders</div>
+      <p class="feat-desc">Track service history and get timely reminders before your next service is due. Never miss an oil change again.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💰</div>
+      <div class="feat-title">Expense Tracking</div>
+      <p class="feat-desc">Log fuel, service, and other costs to understand exactly what your ride costs you each month.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🛣️</div>
+      <div class="feat-title">Ride History</div>
+      <p class="feat-desc">Save day trips and tours with distances, routes, and costs. Build a complete logbook of every journey.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">Smart Insights & AI Tips</div>
+      <p class="feat-desc">Rule-based alerts for what needs attention, plus AI-powered tips tailored to your vehicle and riding habits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="shots">
+  <div class="section-head">
+    <div class="section-label">Screenshots</div>
+    <h2 class="section-title">See it in action</h2>
+  </div>
+  <div class="shots-strip">
+    <img class="shot" src="assets/reviq-shot-1.png" alt="RevIQ dashboard">
+    <img class="shot" src="assets/reviq-shot-2.png" alt="RevIQ health score">
+    <img class="shot" src="assets/reviq-shot-3.png" alt="RevIQ fuel tracking">
+    <img class="shot" src="assets/reviq-shot-4.png" alt="RevIQ maintenance">
+    <img class="shot" src="assets/reviq-shot-5.png" alt="RevIQ insights">
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="cta">
+  <h2 class="cta-title">Ready to ride smarter?</h2>
+  <p class="cta-sub">Free to download. Your data, your bike, your health score.</p>
+  <a class="btn-primary"
+     href="https://play.google.com/store/apps/details?id=com.reviq.app"
+     target="_blank" rel="noopener"
+     style="display:inline-flex; position:relative;">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0">
+      <path d="M3.18 23.76c.3.17.64.24.99.2L17.67 12 4.17.04a1.5 1.5 0 0 0-.99.2A1.5 1.5 0 0 0 2.5 1.5v21c0 .62.27 1.09.68 1.26zM17.3 11.4l-2.2-2.2 2.2-2.2 2.19 1.19a1.49 1.49 0 0 1 0 2.62L17.3 11.4z"/>
+    </svg>
+    Get it on Google Play
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">
+    <img src="assets/reviq-app-icon-512.png" alt="RevIQ">
+    <span>RevIQ</span>
+  </a>
+  <div class="footer-links">
+    <a href="https://play.google.com/store/apps/details?id=com.reviq.app"
+       target="_blank" rel="noopener">Download</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© 2025 RevIQ. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
