@@ -382,7 +382,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="hero-badge">Now live on Google Play</div>
+      <div class="hero-badge">Now live on Google Play · iOS coming soon</div>
       <h1 class="hero-title">
         Your Smart<br>
         <span class="gradient">Motorcycle</span><br>
@@ -402,7 +402,15 @@
           </svg>
           Get it on Google Play
         </a>
-        <span class="hero-note">Free · Android</span>
+        <!-- TODO: replace # with the live App Store URL once RevIQ is approved -->
+        <a class="btn-primary" href="#" style="opacity:.55; cursor:default;" onclick="return false;" aria-disabled="true">
+          <!-- Apple icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.05 12.04c-.03-2.99 2.44-4.42 2.55-4.49-1.39-2.03-3.55-2.31-4.32-2.34-1.84-.19-3.6 1.08-4.53 1.08-.94 0-2.38-1.06-3.91-1.03-2.01.03-3.87 1.17-4.9 2.97-2.09 3.62-.53 8.98 1.5 11.92 1 1.44 2.18 3.05 3.73 2.99 1.5-.06 2.07-.97 3.88-.97 1.81 0 2.32.97 3.9.94 1.61-.03 2.63-1.46 3.61-2.9 1.14-1.66 1.61-3.28 1.63-3.36-.04-.02-3.12-1.2-3.14-4.81zM14.11 3.5c.82-1 1.37-2.38 1.22-3.76-1.18.05-2.6.79-3.44 1.78-.76.88-1.42 2.29-1.24 3.63 1.31.1 2.65-.66 3.46-1.65z"/>
+          </svg>
+          Coming soon to the App Store
+        </a>
+        <span class="hero-note">Free · Android &amp; iOS</span>
       </div>
     </div>
     <div class="hero-visual">
@@ -471,15 +479,47 @@
 <section class="cta">
   <h2 class="cta-title">Ready to ride smarter?</h2>
   <p class="cta-sub">Free to download. Your data, your bike, your health score.</p>
-  <a class="btn-primary"
-     href="https://play.google.com/store/apps/details?id=com.reviq.app"
-     target="_blank" rel="noopener"
-     style="display:inline-flex; position:relative;">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0">
-      <path d="M3.18 23.76c.3.17.64.24.99.2L17.67 12 4.17.04a1.5 1.5 0 0 0-.99.2A1.5 1.5 0 0 0 2.5 1.5v21c0 .62.27 1.09.68 1.26zM17.3 11.4l-2.2-2.2 2.2-2.2 2.19 1.19a1.49 1.49 0 0 1 0 2.62L17.3 11.4z"/>
-    </svg>
-    Get it on Google Play
-  </a>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+    <a class="btn-primary"
+       href="https://play.google.com/store/apps/details?id=com.reviq.app"
+       target="_blank" rel="noopener"
+       style="display:inline-flex; position:relative;">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0">
+        <path d="M3.18 23.76c.3.17.64.24.99.2L17.67 12 4.17.04a1.5 1.5 0 0 0-.99.2A1.5 1.5 0 0 0 2.5 1.5v21c0 .62.27 1.09.68 1.26zM17.3 11.4l-2.2-2.2 2.2-2.2 2.19 1.19a1.49 1.49 0 0 1 0 2.62L17.3 11.4z"/>
+      </svg>
+      Get it on Google Play
+    </a>
+    <!-- TODO: replace # with the live App Store URL once RevIQ is approved -->
+    <a class="btn-primary" href="#" style="opacity:.55; cursor:default; display:inline-flex; position:relative;" onclick="return false;" aria-disabled="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0">
+        <path d="M17.05 12.04c-.03-2.99 2.44-4.42 2.55-4.49-1.39-2.03-3.55-2.31-4.32-2.34-1.84-.19-3.6 1.08-4.53 1.08-.94 0-2.38-1.06-3.91-1.03-2.01.03-3.87 1.17-4.9 2.97-2.09 3.62-.53 8.98 1.5 11.92 1 1.44 2.18 3.05 3.73 2.99 1.5-.06 2.07-.97 3.88-.97 1.81 0 2.32.97 3.9.94 1.61-.03 2.63-1.46 3.61-2.9 1.14-1.66 1.61-3.28 1.63-3.36-.04-.02-3.12-1.2-3.14-4.81zM14.11 3.5c.82-1 1.37-2.38 1.22-3.76-1.18.05-2.6.79-3.44 1.78-.76.88-1.42 2.29-1.24 3.63 1.31.1 2.65-.66 3.46-1.65z"/>
+      </svg>
+      Coming soon to the App Store
+    </a>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="cta" id="support">
+  <h2 class="cta-title">Need help?</h2>
+  <p class="cta-sub">
+    Email <a href="mailto:shivamkeshri7044@gmail.com" style="color:var(--accent)">shivamkeshri7044@gmail.com</a>
+    for account, billing, or bug reports — usually within a day or two.
+  </p>
+  <div style="max-width:640px; margin:32px auto 0; text-align:left; display:grid; gap:20px;">
+    <div>
+      <div class="feat-title" style="font-size:15px;">Sign-in issues</div>
+      <p class="feat-desc">RevIQ uses Google Sign-In only. If sign-in fails, check that Google Play Services is up to date and that you have an active internet connection.</p>
+    </div>
+    <div>
+      <div class="feat-title" style="font-size:15px;">Restoring a purchase</div>
+      <p class="feat-desc">Pro purchases are tied to your Google Play / App Store account. Open Profile → Restore Purchases after signing in with the same store account you purchased with.</p>
+    </div>
+    <div>
+      <div class="feat-title" style="font-size:15px;">Deleting your account</div>
+      <p class="feat-desc">Profile → Delete Account permanently removes your bikes, logs, and account. This does not cancel an active subscription — cancel it from the Google Play / App Store subscription settings.</p>
+    </div>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -491,9 +531,10 @@
   <div class="footer-links">
     <a href="https://play.google.com/store/apps/details?id=com.reviq.app"
        target="_blank" rel="noopener">Download</a>
+    <a href="#support">Support</a>
     <a href="privacy.html">Privacy Policy</a>
   </div>
-  <p class="footer-copy">© 2025 RevIQ. All rights reserved.</p>
+  <p class="footer-copy">© 2026 RevIQ. All rights reserved.</p>
 </footer>
 
 </body>
